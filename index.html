@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韩语单词轻松背 · 语学院留学生专属</title>
+<style>
+/* ==========================================================
+   主题变量（亮色默认 / 暗色预留）
+   ========================================================== */
+:root{
+  --bg:#fcfbf9;          /* 米白背景 */
+  --mint:#b8e4d4;        /* 浅薄荷绿 */
+  --blue:#c9e0f5;        /* 淡淡浅蓝 */
+  --mint-deep:#6fbfa2;   /* 薄荷绿加深（按钮/强调） */
+  --blue-deep:#7fb3e3;   /* 浅蓝加深 */
+  --pink-soft:#f6d9d3;   /* 柔和粉（答错提示） */
+  --yellow-soft:#f5e6bd; /* 柔和黄（模糊标记） */
+  --ink:#2c2c2c;         /* 主文字深灰 */
+  --sub:#8b8f8e;         /* 次要文字 */
+  --card:#ffffff;        /* 卡片底色 */
+  --line:#ede7dc;        /* 分隔线 */
+  --radius:20px;         /* 大圆角 */
+  --shadow:0 8px 24px rgba(60,60,60,.08);
+}
+html[data-theme="dark"]{
+  --bg:#20242a;
+  --card:#2b313a;
+  --ink:#ececec;
+  --sub:#9aa3ab;
+  --line:#3a424d;
+  --mint:#3d6b5c;
+  --blue:#3a5670;
+  --pink-soft:#6b4646;
+  --yellow-soft:#6b6146;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+}
+
+/* ==========================================================
+   基础样式
+   ========================================================== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);
+  padding-top:64px;
+  transition:background .3s,color .3s;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.view{display:none;max-width:920px;margin:0 auto;padding:20px 16px 60px}
+.view.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ==========================================================
+   顶部导航栏（固定）
+   ========================================================== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(252,251,249,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  padding:10px 18px;height:64px;
+  transition:background .3s;
+}
+html[data-theme="dark"] .topbar{background:rgba(32,36,42,.92)}
+.brand{font-size:17px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.brand .flag{font-size:20px}
+.nav-links{display:flex;gap:4px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{
+  padding:8px 14px;border-radius:999px;font-size:14px;color:var(--sub);
+  white-space:nowrap;transition:all .25s;
+}
+.nav-link:hover{background:var(--blue);color:var(--ink)}
+.nav-link.active{background:var(--mint);color:var(--ink);font-weight:600}
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--card);
+  box-shadow:var(--shadow);font-size:16px;transition:transform .25s;flex-shrink:0;
+}
+.theme-btn:hover{transform:rotate(20deg)}
+
+/* ==========================================================
+   通用卡片 / 按钮
+   ========================================================== */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:12px 22px;border-radius:999px;font-size:15px;font-weight:600;
+  transition:all .25s;
+}
+.btn-primary{background:var(--mint);color:var(--ink)}
+.btn-primary:hover{background:var(--mint-deep);color:#fff;transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:var(--ink)}
+.btn-blue:hover{background:var(--blue-deep);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--sub)}
+.btn-ghost:hover{border-color:var(--mint-deep);color:var(--mint-deep)}
+.btn:active{transform:scale(.97)}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:999px;transition:width .4s ease}
+.chip{
+  padding:8px 16px;border-radius:999px;font-size:13px;background:var(--card);
+  border:1.5px solid var(--line);color:var(--sub);transition:all .25s;
+}
+.chip:hover{border-color:var(--mint-deep)}
+.chip.active{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:600}
+
+/* ==========================================================
+   页面横幅（韩系背景图）
+   ========================================================== */
+.view-banner{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  height:170px;box-shadow:var(--shadow);margin-bottom:20px;
+  background:linear-gradient(120deg,var(--mint),var(--blue));
+}
+.view-banner img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.9;
+}
+.banner-mask{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(252,251,249,.88) 20%,rgba(252,251,249,.25) 70%,transparent);
+}
+html[data-theme="dark"] .banner-mask{
+  background:linear-gradient(90deg,rgba(32,36,42,.9) 20%,rgba(32,36,42,.35) 70%,transparent);
+}
+.banner-text{position:absolute;left:26px;top:50%;transform:translateY(-50%);z-index:2}
+.banner-text h2{font-size:24px;margin-bottom:6px}
+.banner-text p{font-size:13px;color:var(--sub)}
+
+/* ==========================================================
+   区块1：首页
+   ========================================================== */
+.hero{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  min-height:340px;box-shadow:var(--shadow);
+  background:linear-gradient(120deg,var(--mint),var(--blue));
+  display:flex;align-items:flex-end;
+}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-mask{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(252,251,249,.15) 0%,rgba(252,251,249,.75) 62%,var(--bg) 100%);
+}
+.hero-content{position:relative;z-index:2;padding:36px 30px;width:100%}
+.slogan{font-size:28px;font-weight:800;letter-spacing:.5px;margin-bottom:8px}
+.slogan-sub{font-size:14px;color:var(--sub);margin-bottom:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.feature-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:20px 18px;text-align:center;transition:transform .25s;
+}
+.feature-card:hover{transform:translateY(-4px)}
+.feature-card .f-icon{font-size:30px;margin-bottom:8px}
+.feature-card h3{font-size:15px;margin-bottom:6px}
+.feature-card p{font-size:12.5px;color:var(--sub);line-height:1.6}
+
+/* 韩系线条插画（内联SVG容器） */
+.korea-illustration{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:26px;display:flex;justify-content:center;
+}
+.korea-illustration svg{max-width:460px;width:100%;height:auto}
+
+/* ==========================================================
+   区块2：词书库
+   ========================================================== */
+.book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.book-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s;
+}
+.book-card:hover{transform:translateY(-4px)}
+.book-top{display:flex;align-items:flex-start;gap:12px}
+.book-icon{
+  width:52px;height:52px;border-radius:16px;font-size:26px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;background:var(--mint);
+}
+.book-card:nth-child(even) .book-icon{background:var(--blue)}
+.book-name{font-size:17px;font-weight:700;margin-bottom:4px}
+.book-desc{font-size:12.5px;color:var(--sub);line-height:1.5}
+.book-level{
+  margin-left:auto;flex-shrink:0;font-size:11.5px;padding:4px 10px;border-radius:999px;
+  background:var(--mint);font-weight:600;
+}
+.book-level.lv-mid{background:var(--blue)}
+.book-level.lv-life{background:var(--yellow-soft)}
+.book-meta{font-size:12.5px;color:var(--sub)}
+
+/* ==========================================================
+   区块3：学习模块
+   ========================================================== */
+.study-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.study-title{font-size:18px;font-weight:700;flex:1}
+.study-count{font-size:13px;color:var(--sub)}
+.study-bar{margin-bottom:16px}
+.mode-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+
+/* 模式A：翻转卡片 */
+.flip-scene{perspective:1200px;max-width:520px;margin:0 auto;touch-action:pan-y}
+.flip-card{
+  position:relative;width:100%;height:300px;
+  transform-style:preserve-3d;transition:transform .5s ease;cursor:pointer;
+}
+.flip-card.flipped{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:28px;text-align:center;
+}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--card) 60%,var(--mint) 160%)}
+.korean-big{font-size:40px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.korean-big:hover{color:var(--mint-deep)}
+.tap-hint{font-size:12px;color:var(--sub)}
+.type-tag{
+  font-size:12px;padding:4px 12px;border-radius:999px;background:var(--blue);font-weight:600;
+}
+.chinese-big{font-size:28px;font-weight:700}
+.sentence{font-size:14px;color:var(--sub);line-height:1.7;max-width:90%}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--shadow);
+  font-size:18px;transition:transform .25s;display:inline-flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{transform:scale(1.1)}
+.icon-btn.big{width:64px;height:64px;font-size:26px}
+.card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.mark-btn{
+  padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:all .25s;
+  box-shadow:var(--shadow);background:var(--card);
+}
+.mark-btn:hover{transform:translateY(-2px)}
+.mark-btn.m-no{background:var(--pink-soft)}
+.mark-btn.m-mid{background:var(--yellow-soft)}
+.mark-btn.m-yes{background:var(--mint)}
+.fav-btn{background:var(--card)}
+.fav-btn.on{background:var(--blue)}
+.card-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.card-nav .pos{font-size:13px;color:var(--sub);min-width:56px;text-align:center}
+
+/* 模式B：听音选择 */
+.quiz-box{max-width:560px;margin:0 auto;text-align:center}
+.quiz-play{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:22px}
+.quiz-q{font-size:14px;color:var(--sub)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+  padding:18px 12px;font-size:15.5px;font-weight:600;transition:all .25s;
+  border:2px solid transparent;
+}
+.quiz-opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--blue-deep)}
+.quiz-opt.right{background:var(--mint);border-color:var(--mint-deep)}
+.quiz-opt.wrong{background:var(--pink-soft)}
+.quiz-opt:disabled{cursor:default}
+.quiz-next-row{margin-top:18px}
+
+/* 模式C：默写练习 */
+.write-box{max-width:520px;margin:0 auto;text-align:center}
+.write-dir{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+.write-prompt{
+  font-size:36px;font-weight:800;margin:8px 0 14px;min-height:52px;cursor:pointer;
+  word-break:break-all;
+}
+.write-prompt:hover{color:var(--mint-deep)}
+.write-input{
+  width:100%;padding:14px 18px;border-radius:16px;border:2px solid var(--line);
+  font-size:16px;background:var(--card);color:var(--ink);outline:none;text-align:center;
+  transition:border-color .25s;
+}
+.write-input:focus{border-color:var(--mint-deep)}
+.write-actions{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.write-result{
+  margin-top:16px;padding:16px;border-radius:16px;font-size:15px;line-height:1.7;
+  background:var(--card);box-shadow:var(--shadow);
+}
+.write-result.ok{background:var(--mint)}
+.write-result.no{background:var(--pink-soft)}
+.write-nav{margin-top:14px}
+
+/* 学习区空状态 */
+.study-empty{
+  text-align:center;padding:56px 20px;color:var(--sub);
+}
+.study-empty .e-icon{font-size:44px;margin-bottom:12px}
+
+/* ==========================================================
+   区块4：生词本
+   ========================================================== */
+.wordbook-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.wordbook-count{font-size:13px;color:var(--sub);flex:1}
+.fav-list{display:flex;flex-direction:column;gap:10px}
+.fav-row{
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+  padding:14px 18px;display:flex;align-items:center;gap:12px;transition:transform .2s;
+}
+.fav-row:hover{transform:translateX(4px)}
+.fav-korean{font-size:17px;font-weight:700;cursor:pointer;min-width:110px}
+.fav-korean:hover{color:var(--mint-deep)}
+.fav-chinese{flex:1;font-size:14px;color:var(--sub)}
+.fav-book{font-size:11px;color:var(--sub);background:var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.fav-del{font-size:15px;color:var(--sub);padding:6px;border-radius:50%;transition:all .2s}
+.fav-del:hover{color:#d97b7b;background:var(--pink-soft)}
+.empty{
+  text-align:center;padding:60px 20px;color:var(--sub);
+}
+.empty .e-icon{font-size:46px;margin-bottom:12px}
+.empty p{font-size:14px;line-height:1.8}
+
+/* ==========================================================
+   区块5：个人中心
+   ========================================================== */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 16px;text-align:center;
+}
+.stat-card:nth-child(1){background:linear-gradient(160deg,var(--card) 55%,var(--mint) 170%)}
+.stat-card:nth-child(2){background:linear-gradient(160deg,var(--card) 55%,var(--blue) 170%)}
+.stat-num{font-size:32px;font-weight:800}
+.stat-label{font-size:12.5px;color:var(--sub);margin-top:4px}
+.profile-section{margin-top:18px}
+.profile-section h3{font-size:15px;margin-bottom:12px}
+.progress-row{margin-bottom:14px}
+.progress-row .pr-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:var(--sub)}
+.settings-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+  padding:16px 18px;margin-bottom:12px;font-size:14px;
+}
+.danger-btn{color:#c96a6a;border:1.5px solid var(--pink-soft);border-radius:999px;padding:8px 18px;font-size:13px;transition:all .25s}
+.danger-btn:hover{background:var(--pink-soft)}
+
+/* ==========================================================
+   弹窗 / 提示 / 星星动画
+   ========================================================== */
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:999px;
+  font-size:14px;opacity:0;pointer-events:none;transition:all .35s;z-index:90;
+  max-width:86vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(44,44,44,.35);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;z-index:80;padding:20px;
+}
+.modal-mask.show{display:flex;animation:fadeIn .25s ease}
+.modal-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:34px 30px;max-width:380px;width:100%;text-align:center;
+  animation:popIn .3s ease;
+}
+@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card .m-icon{font-size:48px;margin-bottom:12px}
+.modal-card h3{font-size:19px;margin-bottom:8px}
+.modal-card p{font-size:13.5px;color:var(--sub);line-height:1.8;margin-bottom:20px}
+.modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#starLayer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.star-fly{
+  position:absolute;font-size:22px;color:#f4c542;
+  animation:starFly .9s ease-out forwards;
+}
+@keyframes starFly{
+  0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(120deg)}
+}
+
+/* ==========================================================
+   响应式（手机端）
+   ========================================================== */
+@media (max-width:680px){
+  body{padding-top:104px}
+  .topbar{flex-wrap:wrap;height:auto;min-height:64px;row-gap:6px}
+  .nav-links{order:3;width:100%;justify-content:flex-start}
+  .feature-grid{grid-template-columns:1fr}
+  .book-grid{grid-template-columns:1fr}
+  .quiz-opts{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .hero{min-height:300px}
+  .slogan{font-size:22px}
+  .korean-big{font-size:32px}
+  .flip-card{height:280px}
+  .banner-text h2{font-size:19px}
+  .banner-text p{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 顶部固定导航栏 ================= -->
+<header class="topbar">
+  <div class="brand"><span class="flag">🇰🇷</span>韩语单词轻松背</div>
+  <nav class="nav-links" id="navLinks">
+    <button class="nav-link active" data-view="home" onclick="showView('home')">首页</button>
+    <button class="nav-link" data-view="books" onclick="showView('books')">词书库</button>
+    <button class="nav-link" data-view="study" onclick="showView('study')">开始学习</button>
+    <button class="nav-link" data-view="wordbook" onclick="showView('wordbook')">生词本</button>
+    <button class="nav-link" data-view="profile" onclick="showView('profile')">个人中心</button>
+  </nav>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="切换暗色模式">🌙</button>
+</header>
+
+<main>
+
+<!-- ================= 区块1：首页 ================= -->
+<section id="view-home" class="view active">
+  <!-- 首页 Hero：韩国文化象征背景（景福宫） -->
+  <div class="hero">
+    <img src="https://agent.qianwen.com/service/66efb493-6d6e-42/93b1c6d34c681ff067e242b3ef815ddd"
+         alt="韩国景福宫全景" onerror="this.style.display='none'">
+    <div class="hero-mask"></div>
+    <div class="hero-content">
+      <div class="slogan">语学院单词轻松背</div>
+      <div class="slogan-sub">专为在韩华人留学生打造 · 延世韩国语分级词汇 × 生活场景 × TOPIK 备考</div>
+      <div class="hero-ctas">
+        <button class="btn btn-primary" data-primary-action onclick="showView('books')">📚 选择词书开始背诵</button>
+        <button class="btn btn-blue" onclick="showView('wordbook')">📖 查看生词本</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三大特色 -->
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="f-icon">🃏</div>
+      <h3>卡片记忆</h3>
+      <p>翻转卡片看释义，点一下韩文就能听发音，支持标记认识 / 模糊 / 不认识</p>
+    </div>
+    <div class="feature-card">
+      <div class="f-icon">🎧</div>
+      <h3>听音答题</h3>
+      <p>自动播放韩语发音，四选一猜释义，答对有星星奖励，练出真实听力反应</p>
+    </div>
+    <div class="feature-card">
+      <div class="f-icon">✍️</div>
+      <h3>默写闯关</h3>
+      <p>中韩双向默写练习，一组学完弹出小成就，进度自动保存在本机</p>
+    </div>
+  </div>
+
+  <!-- 韩系线条插画（内联SVG占位） -->
+  <div class="korea-illustration" aria-label="韩系线条插画">
+    <svg viewBox="0 0 460 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 云朵 -->
+      <path d="M60 52c0-10 8-18 18-18 3-9 12-15 22-15 12 0 21 8 23 18 9 1 16 9 16 18 0 10-8 18-18 18H78c-10 0-18-8-18-21z" stroke="#7fb3e3" stroke-width="3" stroke-linecap="round"/>
+      <path d="M340 42c0-8 7-15 15-15 3-7 10-12 18-12 10 0 18 7 20 15 8 1 14 8 14 15 0 8-7 15-15 15h-37c-8 0-15-7-15-18z" stroke="#6fbfa2" stroke-width="3" stroke-linecap="round"/>
+      <!-- 太极圆 -->
+      <circle cx="230" cy="60" r="26" stroke="#6fbfa2" stroke-width="3"/>
+      <path d="M204 60a26 26 0 0 1 26-26 13 13 0 0 1 0 26 13 13 0 0 0 0 26 26 26 0 0 1-26-26z" stroke="#7fb3e3" stroke-width="3" stroke-linecap="round"/>
+      <!-- 韩屋屋顶 -->
+      <path d="M120 150c30-26 80-40 110-40s80 14 110 40" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M112 150h236" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/>
+      <!-- 柱子与门 -->
+      <path d="M150 150v40M310 150v40" stroke="#2c2c2c" stroke-width="4" stroke-linecap="round"/>
+      <rect x="205" y="152" width="50" height="38" rx="4" stroke="#6fbfa2" stroke-width="3"/>
+      <path d="M230 152v38" stroke="#6fbfa2" stroke-width="3"/>
+      <!-- 地面线 -->
+      <path d="M60 190h340" stroke="#7fb3e3" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 12"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= 区块2：词书库 ================= -->
+<section id="view-books" class="view">
+  <div class="view-banner">
+    <img src="https://agent.qianwen.com/service/32dd4b39-fcdc-45/cb066f72b25d2d804a2c9bdc1c36f4fc"
+         alt="北村韩屋村传统瓦房" onerror="this.style.display='none'">
+    <div class="banner-mask"></div>
+    <div class="banner-text">
+      <h2>词书库</h2>
+      <p>语学院教材词汇 · 生活场景 · TOPIK 备考，按需开背</p>
+    </div>
+  </div>
+  <div class="book-grid" id="bookGrid"><!-- JS 渲染词书卡片 --></div>
+</section>
+
+<!-- ================= 区块3：核心学习模块 ================= -->
+<section id="view-study" class="view">
+  <div class="view-banner" style="height:120px">
+    <img src="https://agent.qianwen.com/service/9c4bff68-ba0b-41/a050addef03726e3991dc6db33c02c06"
+         alt="首尔南山塔与爱情锁" onerror="this.style.display='none'">
+    <div class="banner-mask"></div>
+    <div class="banner-text">
+      <h2 style="font-size:19px">开始学习</h2>
+      <p>选一种喜欢的模式，轻松记住它们</p>
+    </div>
+  </div>
+
+  <div class="study-head">
+    <button class="btn btn-ghost" style="padding:8px 16px;font-size:13px" onclick="showView('books')">← 词书库</button>
+    <div class="study-title" id="studyTitle">还未选择词书</div>
+    <div class="study-count" id="studyCount"></div>
+  </div>
+  <div class="bar study-bar"><i id="studyBarFill" style="width:0%"></i></div>
+
+  <!-- 模式切换 -->
+  <div class="mode-tabs" id="modeTabs">
+    <button class="chip active" data-mode="card" onclick="setMode('card')">🃏 翻转卡片</button>
+    <button class="chip" data-mode="quiz" onclick="setMode('quiz')">🎧 听音选择</button>
+    <button class="chip" data-mode="write" onclick="setMode('write')">✍️ 默写练习</button>
+  </div>
+
+  <!-- 空状态：未选词书或生词本为空 -->
+  <div id="studyEmpty" class="study-empty">
+    <div class="e-icon">🌱</div>
+    <p>先去词书库挑一本开始吧～</p>
+    <br>
+    <button class="btn btn-primary" onclick="showView('books')">去选词书</button>
+  </div>
+
+  <!-- 模式A：翻转卡片 -->
+  <div id="modeCard" class="mode-panel" style="display:none">
+    <div class="flip-scene" id="flipScene">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face flip-front">
+          <button class="icon-btn" style="position:absolute;top:16px;right:16px"
+                  onclick="event.stopPropagation();speakWord()">🔊</button>
+          <div class="korean-big" id="cardKorean" title="点击朗读">한국어</div>
+          <div class="tap-hint">点击卡片翻面看释义 · 左右滑动切换</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="type-tag" id="cardType"></div>
+          <div class="chinese-big" id="cardChinese"></div>
+          <div class="sentence" id="cardSentence"></div>
+          <button class="chip" onclick="event.stopPropagation();speakSentence()">🔊 朗读例句</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="mark-btn m-no" onclick="markWord('no')">😵 不认识</button>
+      <button class="mark-btn m-mid" onclick="markWord('mid')">🤔 模糊</button>
+      <button class="mark-btn m-yes" onclick="markWord('yes')">😄 认识</button>
+      <button class="mark-btn fav-btn" id="cardFavBtn" onclick="toggleFavCurrent()">☆ 收藏</button>
+    </div>
+    <div class="card-nav">
+      <button class="btn btn-ghost" style="padding:9px 18px;font-size:13px" onclick="prevCard()">← 上一个</button>
+      <span class="pos" id="cardPos">0/0</span>
+      <button class="btn btn-ghost" style="padding:9px 18px;font-size:13px" onclick="nextCard()">下一个 →</button>
+    </div>
+  </div>
+
+  <!-- 模式B：听音选择题 -->
+  <div id="modeQuiz" class="mode-panel" style="display:none">
+    <div class="quiz-box">
+      <div class="quiz-play">
+        <button class="icon-btn big" onclick="playQuizAudio()" title="播放发音">🔊</button>
+        <div class="quiz-q">听发音，选出正确的中文释义</div>
+      </div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-next-row">
+        <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuiz()" style="display:none">下一题 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模式C：中韩默写练习 -->
+  <div id="modeWrite" class="mode-panel" style="display:none">
+    <div class="write-box">
+      <div class="write-dir">
+        <button class="chip active" id="dirKr2Cn" onclick="setWriteDir('kr2cn')">看韩文 · 写中文</button>
+        <button class="chip" id="dirCn2Kr" onclick="setWriteDir('cn2kr')">看中文 · 写韩文</button>
+      </div>
+      <div class="write-prompt" id="writePrompt" onclick="speakWritePrompt()" title="点击朗读">단어</div>
+      <input class="write-input" id="writeInput" placeholder="写下你的答案…" autocomplete="off"
+             onkeydown="if(event.key==='Enter')checkWrite()">
+      <div class="write-actions">
+        <button class="btn btn-primary" onclick="checkWrite()">提交答案</button>
+        <button class="btn btn-ghost" onclick="revealWrite()">直接看答案</button>
+      </div>
+      <div class="write-result" id="writeResult" style="display:none"></div>
+      <div class="write-nav">
+        <button class="btn btn-blue" id="writeNextBtn" onclick="nextWrite()" style="display:none">下一个 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 区块4：生词本 ================= -->
+<section id="view-wordbook" class="view">
+  <div class="view-banner">
+    <img src="https://agent.qianwen.com/service/7994a62f-cc91-4c/2855cb67fbd6ef6a657de39869df7abe"
+         alt="韩国传统美食摆盘" onerror="this.style.display='none'">
+    <div class="banner-mask"></div>
+    <div class="banner-text">
+      <h2>生词本</h2>
+      <p>收藏的难词都在这里，随时复习攻克</p>
+    </div>
+  </div>
+  <div class="wordbook-head">
+    <span class="wordbook-count" id="wordbookCount">共 0 个生词</span>
+    <button class="btn btn-primary" id="reviewBtn" onclick="reviewFavorites()">🔁 开始生词复习</button>
+  </div>
+  <div class="fav-list" id="favList"></div>
+  <div class="empty" id="favEmpty" style="display:none">
+    <div class="e-icon">🍃</div>
+    <p>生词本还是空的～<br>学习时点击「☆ 收藏」，难词就会存到这里</p>
+  </div>
+</section>
+
+<!-- ================= 区块5：个人中心 ================= -->
+<section id="view-profile" class="view">
+  <div class="view-banner">
+    <img src="https://agent.qianwen.com/service/833b2a86-4aa4-44/7527519beb44e66ef3c1733e10a45003"
+         alt="韩国传统韩服" onerror="this.style.display='none'">
+    <div class="banner-mask"></div>
+    <div class="banner-text">
+      <h2>个人中心</h2>
+      <p>学习数据保存在本机浏览器，随时回来看自己的进步</p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-label">今日学习单词</div></div>
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">累计学习总数</div></div>
+    <div class="stat-card"><div class="stat-num" id="statStreak">0</div><div class="stat-label">连续学习天数</div></div>
+  </div>
+
+  <div class="card profile-section">
+    <h3>📊 词书进度</h3>
+    <div id="profileProgress"></div>
+  </div>
+
+  <div class="card profile-section">
+    <h3>⚙️ 设置</h3>
+    <div class="settings-row">
+      <span>🌙 暗色模式（夜间学习更护眼）</span>
+      <button class="chip" id="themeBtn2" onclick="toggleTheme()">切换</button>
+    </div>
+    <div class="settings-row">
+      <span>🗑️ 清除本地学习记录（进度 / 收藏 / 统计）</span>
+      <button class="danger-btn" onclick="confirmClear()">清除记录</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 轻提示 / 弹窗 / 星星动画层 -->
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="modalMask" onclick="if(event.target===this)hideModal()">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+<div id="starLayer"></div>
+
+<script>
+"use strict";
+/* ==========================================================
+   ★★★ 内置词库（扩充词条请从这里开始 ★★★）
+   ----------------------------------------------------------
+   每个词书对象结构：
+   {
+     id:    唯一标识（英文，勿重复）
+     name:  显示名称
+     desc:  一句话介绍
+     level: 难度标签文字
+     levelType: "easy" | "mid" | "life"（控制标签颜色）
+     icon:  表情图标
+     words: 词条数组
+   }
+   每个词条统一字段（务必四个字段齐全）：
+   { korean:"韩文", chinese:"中文释义", sentence:"实用短句", type:"词性" }
+   详细扩充方法见随附文档《词库扩充说明》。
+   ========================================================== */
+const WORD_BOOKS = [
+  {
+    id: "yonsei1",
+    name: "延世韩国语 1级",
+    desc: "语学院入门核心词汇，打牢发音与基础表达",
+    level: "入门", levelType: "easy", icon: "🌱",
+    words: [
+      {korean:"안녕하세요", chinese:"你好", sentence:"안녕하세요? 처음 뵙겠습니다.", type:"感叹词"},
+      {korean:"감사합니다", chinese:"谢谢", sentence:"도와주셔서 감사합니다.", type:"感叹词"},
+      {korean:"이름", chinese:"名字", sentence:"제 이름은 왕리입니다.", type:"名词"},
+      {korean:"학생", chinese:"学生", sentence:"저는 한국어 학생입니다.", type:"名词"},
+      {korean:"선생님", chinese:"老师", sentence:"선생님께서 천천히 설명해 주세요.", type:"名词"},
+      {korean:"학교", chinese:"学校", sentence:"학교에서 한국어를 배워요.", type:"名词"},
+      {korean:"책", chinese:"书", sentence:"이 책은 너무 재미있어요.", type:"名词"},
+      {korean:"물", chinese:"水", sentence:"물 한 잔 주세요.", type:"名词"},
+      {korean:"먹다", chinese:"吃", sentence:"점심으로 비빔밥을 먹었어요.", type:"动词"},
+      {korean:"마시다", chinese:"喝", sentence:"아침에 커피를 마셔요.", type:"动词"},
+      {korean:"가다", chinese:"去", sentence:"주말에 명동에 가요.", type:"动词"},
+      {korean:"오다", chinese:"来", sentence:"친구가 한국에 왔어요.", type:"动词"},
+      {korean:"크다", chinese:"大", sentence:"이 교실이 정말 커요.", type:"形容词"},
+      {korean:"작다", chinese:"小", sentence:"제 가방은 작아요.", type:"形容词"},
+      {korean:"좋다", chinese:"好", sentence:"오늘 날씨가 좋아요.", type:"形容词"},
+      {korean:"친구", chinese:"朋友", sentence:"한국 친구를 사귀고 싶어요.", type:"名词"},
+      {korean:"가족", chinese:"家人", sentence:"가족이 보고 싶어요.", type:"名词"},
+      {korean:"오늘", chinese:"今天", sentence:"오늘 수업이 없어요.", type:"名词"},
+      {korean:"내일", chinese:"明天", sentence:"내일 같이 공부할까요?", type:"名词"},
+      {korean:"어제", chinese:"昨天", sentence:"어제 너무 피곤했어요.", type:"名词"}
+    ]
+  },
+  {
+    id: "yonsei2",
+    name: "延世韩国语 2级",
+    desc: "进阶表达与日常会话高频词，衔接中级",
+    level: "基础", levelType: "mid", icon: "🌿",
+    words: [
+      {korean:"여행", chinese:"旅行", sentence:"방학에 제주도로 여행 갈 거예요.", type:"名词"},
+      {korean:"경험", chinese:"经验；经历", sentence:"아르바이트는 좋은 경험이에요.", type:"名词"},
+      {korean:"계획", chinese:"计划", sentence:"주말 계획을 세웠어요.", type:"名词"},
+      {korean:"날씨", chinese:"天气", sentence:"요즘 날씨가 많이 추워요.", type:"名词"},
+      {korean:"약속", chinese:"约定；约会", sentence:"내일 친구와 약속이 있어요.", type:"名词"},
+      {korean:"늦다", chinese:"晚；迟到", sentence:"죄송해요, 제가 늦었어요.", type:"形容词"},
+      {korean:"바쁘다", chinese:"忙", sentence:"요즘 일이 너무 바빠요.", type:"形容词"},
+      {korean:"피곤하다", chinese:"累；疲惫", sentence:"어젯밤에 못 자서 피곤해요.", type:"形容词"},
+      {korean:"건강하다", chinese:"健康", sentence:"건강하려면 운동을 해야 해요.", type:"形容词"},
+      {korean:"걱정하다", chinese:"担心", sentence:"시험 때문에 걱정해요.", type:"动词"},
+      {korean:"준비하다", chinese:"准备", sentence:"발표를 열심히 준비했어요.", type:"动词"},
+      {korean:"결정하다", chinese:"决定", sentence:"유학을 결정했어요.", type:"动词"},
+      {korean:"주문하다", chinese:"点餐；订购", sentence:"여기요, 이걸로 주문할게요.", type:"动词"},
+      {korean:"비교하다", chinese:"比较", sentence:"가격을 비교해 보고 샀어요.", type:"动词"},
+      {korean:"설명하다", chinese:"说明；解释", sentence:"문법을 다시 설명해 주세요.", type:"动词"},
+      {korean:"초대하다", chinese:"邀请", sentence:"생일 파티에 친구를 초대했어요.", type:"动词"},
+      {korean:"축하하다", chinese:"祝贺", sentence:"생일 축하합니다!", type:"动词"},
+      {korean:"선물", chinese:"礼物", sentence:"선물을 받고 정말 기뻤어요.", type:"名词"},
+      {korean:"계절", chinese:"季节", sentence:"저는 가을 계절을 제일 좋아해요.", type:"名词"},
+      {korean:"습관", chinese:"习惯", sentence:"아침에 일찍 일어나는 습관이 있어요.", type:"名词"}
+    ]
+  },
+  {
+    id: "life",
+    name: "留学生生活场景词汇",
+    desc: "租房 / 交通 / 超市 / 打工 / 医院，落地就能用",
+    level: "实用", levelType: "life", icon: "🏠",
+    words: [
+      {korean:"원룸", chinese:"单间公寓", sentence:"학교 근처 원룸을 구하고 있어요.", type:"名词"},
+      {korean:"보증금", chinese:"保证金；押金", sentence:"보증금은 계약이 끝나면 돌려받아요.", type:"名词"},
+      {korean:"월세", chinese:"月租", sentence:"월세가 얼마예요?", type:"名词"},
+      {korean:"계약서", chinese:"合同", sentence:"계약서를 꼼꼼히 읽어 보세요.", type:"名词"},
+      {korean:"집주인", chinese:"房东", sentence:"집주인에게 수리를 부탁했어요.", type:"名词"},
+      {korean:"지하철", chinese:"地铁", sentence:"지하철을 타고 학교에 가요.", type:"名词"},
+      {korean:"환승하다", chinese:"换乘", sentence:"을지로에서 2호선으로 환승하세요.", type:"动词"},
+      {korean:"교통카드", chinese:"交通卡", sentence:"교통카드를 충전해야 해요.", type:"名词"},
+      {korean:"정류장", chinese:"（公交）站", sentence:"다음 정류장에서 내리세요.", type:"名词"},
+      {korean:"막차", chinese:"末班车", sentence:"막차를 놓치면 택시를 타야 해요.", type:"名词"},
+      {korean:"장을 보다", chinese:"买菜；采购", sentence:"주말에 마트에서 장을 봐요.", type:"动词"},
+      {korean:"할인", chinese:"打折", sentence:"오늘 1+1 할인 행사 중이에요.", type:"名词"},
+      {korean:"영수증", chinese:"收据", sentence:"영수증 주시겠어요?", type:"名词"},
+      {korean:"봉투", chinese:"袋子", sentence:"봉투는 따로 사야 해요.", type:"名词"},
+      {korean:"계산대", chinese:"收银台", sentence:"계산대에 줄이 너무 길어요.", type:"名词"},
+      {korean:"아르바이트", chinese:"兼职打工", sentence:"카페에서 아르바이트를 해요.", type:"名词"},
+      {korean:"시급", chinese:"时薪", sentence:"올해 최저 시급이 올랐어요.", type:"名词"},
+      {korean:"급여", chinese:"工资", sentence:"급여는 매달 10일에 나와요.", type:"名词"},
+      {korean:"면접", chinese:"面试", sentence:"내일 면접이 있어서 긴장돼요.", type:"名词"},
+      {korean:"지원하다", chinese:"应聘；申请", sentence:"편의점 알바에 지원했어요.", type:"动词"},
+      {korean:"감기", chinese:"感冒", sentence:"감기에 걸려서 병원에 갔어요.", type:"名词"},
+      {korean:"처방전", chinese:"处方单", sentence:"의사에게 처방전을 받았어요.", type:"名词"},
+      {korean:"약국", chinese:"药店", sentence:"약국은 병원 옆에 있어요.", type:"名词"},
+      {korean:"증상", chinese:"症状", sentence:"증상이 언제부터 있었어요?", type:"名词"},
+      {korean:"보험", chinese:"保险", sentence:"유학생 보험에 가입했어요.", type:"名词"}
+    ]
+  },
+  {
+    id: "topik1",
+    name: "TOPIK 初级高频词",
+    desc: "真题高频副词与连接表达，备考第一步",
+    level: "备考", levelType: "mid", icon: "📝",
+    words: [
+      {korean:"반드시", chinese:"必定；务必", sentence:"시험 전에 반드시 확인하세요.", type:"副词"},
+      {korean:"거의", chinese:"几乎", sentence:"거의 다 끝났어요.", type:"副词"},
+      {korean:"갑자기", chinese:"突然", sentence:"갑자기 비가 내리기 시작했어요.", type:"副词"},
+      {korean:"물론", chinese:"当然", sentence:"물론이지요, 도와드릴게요.", type:"副词"},
+      {korean:"특히", chinese:"尤其；特别", sentence:"한국 음식, 특히 김치를 좋아해요.", type:"副词"},
+      {korean:"오히려", chinese:"反而", sentence:"서두르지 않고 오히려 천천히 했어요.", type:"副词"},
+      {korean:"아마", chinese:"大概；或许", sentence:"아마 내일 도착을 거예요.", type:"副词"},
+      {korean:"이미", chinese:"已经", sentence:"버스는 이미 떠났어요.", type:"副词"},
+      {korean:"방금", chinese:"刚才", sentence:"방금 집에 도착했어요.", type:"副词"},
+      {korean:"조금", chinese:"一点；稍微", sentence:"조금만 기다려 주세요.", type:"副词"},
+      {korean:"매우", chinese:"非常", sentence:"이 문제는 매우 쉬워요.", type:"副词"},
+      {korean:"함께", chinese:"一起", sentence:"친구와 함께 도서관에 가요.", type:"副词"},
+      {korean:"직접", chinese:"亲自；直接", sentence:"직접 만들어서 더 맛있어요.", type:"副词"},
+      {korean:"계속", chinese:"一直；继续", sentence:"계속 연습하면 늘어요.", type:"副词"},
+      {korean:"드디어", chinese:"终于", sentence:"드디어 시험이 끝났어요.", type:"副词"},
+      {korean:"결국", chinese:"最终；结果", sentence:"결국 그 영화를 봤어요.", type:"副词"},
+      {korean:"우선", chinese:"首先；先", sentence:"우선 밥부터 먹자.", type:"副词"},
+      {korean:"다만", chinese:"只是；不过", sentence:"다만 시간이 좀 필요해요.", type:"副词"},
+      {korean:"예를 들어", chinese:"例如", sentence:"예를 들어 사과, 바나나 같은 과일요.", type:"短语"},
+      {korean:"그래서", chinese:"所以", sentence:"비가 와서 그래서 우산을 가져왔어요.", type:"副词"}
+    ]
+  }
+];
+
+/* ==========================================================
+   本地存储封装（localStorage）
+   ========================================================== */
+const KEY = {
+  fav: "kv_favorites",    // 生词收藏：["bookId|korean", ...]
+  learned: "kv_learned",  // 已学词集合：["bookId|korean", ...]
+  stats: "kv_stats",      // 统计数据
+  theme: "kv_theme"       // 主题
+};
+const Store = {
+  read(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw === null ? fallback : JSON.parse(raw);
+    }catch(e){ return fallback; }
+  },
+  write(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  },
+  remove(key){ try{ localStorage.removeItem(key); }catch(e){} }
+};
+
+/* ---------- 工具函数 ---------- */
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function dateOffsetStr(offsetDay){
+  const d = new Date(); d.setDate(d.getDate() + offsetDay);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function wordKey(bookId, korean){ return bookId + "|" + korean; }
+function normalize(s){
+  return String(s||"").replace(/[\s.,!?~·。，、！？：:;；"'()（）\-—]/g,"").toLowerCase();
+}
+
+/* ---------- 全局状态 ---------- */
+let favorites = Store.read(KEY.fav, []);
+let learned = Store.read(KEY.learned, []);
+let stats = Store.read(KEY.stats, { total:0, todayDate:"", todayCount:0, streak:0, lastStudyDate:"" });
+
+const Study = {
+  bookId: null, bookName: "", words: [], idx: 0, mode: "card",
+  sessionSeen: new Set(),   // 本次会话已计数的词
+  quiz: { options: [], answered: false, right: 0, total: 0 },
+  writeDir: "kr2cn"
+};
+
+/* ==========================================================
+   韩语发音（Web Speech API，无需外部音频）
+   ========================================================== */
+let koVoice = null;
+function pickKoVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  koVoice = vs.find(v => v.lang && v.lang.toLowerCase().startsWith("ko")) || null;
+}
+if("speechSynthesis" in window){
+  pickKoVoice();
+  speechSynthesis.onvoiceschanged = pickKoVoice;
+}
+function speak(text){
+  if(!text) return;
+  if(!("speechSynthesis" in window)){ toast("当前浏览器不支持语音朗读"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR";
+  u.rate = 0.85;
+  if(koVoice) u.voice = koVoice;
+  speechSynthesis.speak(u);
+}
+
+/* ==========================================================
+   视图切换（单页应用）
+   ========================================================== */
+function showView(name){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  document.querySelectorAll(".nav-link").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === name);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(name === "books") renderBooks();
+  if(name === "study") renderStudy();
+  if(name === "wordbook") renderWordbook();
+  if(name === "profile") renderProfile();
+}
+
+/* ==========================================================
+   词书库渲染
+   ========================================================== */
+function renderBooks(){
+  const grid = document.getElementById("bookGrid");
+  grid.innerHTML = WORD_BOOKS.map(b => {
+    const learnedCnt = b.words.filter(w => learned.includes(wordKey(b.id, w.korean))).length;
+    const pct = Math.round(learnedCnt / b.words.length * 100);
+    return '<div class="book-card">' +
+      '<div class="book-top">' +
+        '<span class="book-icon">' + b.icon + '</span>' +
+        '<div><div class="book-name">' + b.name + '</div>' +
+        '<div class="book-desc">' + b.desc + '</div></div>' +
+        '<span class="book-level lv-' + b.levelType + '">' + b.level + '</span>' +
+      '</div>' +
+      '<div class="book-meta">' + b.words.length + ' 个单词 · 已学 ' + learnedCnt + '（' + pct + '%）</div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<button class="btn btn-primary" data-primary-action onclick="startStudy(\'' + b.id + '\')">开始学习</button>' +
+    '</div>';
+  }).join("");
+}
+
+/* ==========================================================
+   学习模块核心
+   ========================================================== */
+function startStudy(bookId){
+  if(bookId === "__fav__"){
+    const favWords = favorites.map(k => resolveWord(k)).filter(Boolean);
+    Study.bookId = "__fav__";
+    Study.bookName = "生词本复习";
+    Study.words = favWords;
+  }else{
+    const book = WORD_BOOKS.find(b => b.id === bookId);
+    if(!book) return;
+    Study.bookId = book.id;
+    Study.bookName = book.name;
+    Study.words = book.words.slice();
+  }
+  Study.idx = 0;
+  Study.sessionSeen = new Set();
+  Study.quiz.right = 0; Study.quiz.total = 0;
+  showView("study");
+}
+
+function renderStudy(){
+  const empty = document.getElementById("studyEmpty");
+  const panels = ["modeCard","modeQuiz","modeWrite"];
+  panels.forEach(id => document.getElementById(id).style.display = "none");
+
+  document.getElementById("studyTitle").textContent = Study.bookName || "还未选择词书";
+  if(!Study.words.length){
+    empty.style.display = "block";
+    empty.querySelector("p").textContent = Study.bookId === "__fav__"
+      ? "生词本是空的，先去收藏几个难词吧～" : "先去词书库挑一本开始吧～";
+    document.getElementById("studyCount").textContent = "";
+    document.getElementById("studyBarFill").style.width = "0%";
+    return;
+  }
+  empty.style.display = "none";
+  const panelId = Study.mode === "card" ? "modeCard" : Study.mode === "quiz" ? "modeQuiz" : "modeWrite";
+  document.getElementById(panelId).style.display = "block";
+
+  if(Study.mode === "card") renderCard();
+  if(Study.mode === "quiz") setupQuizQuestion(true);
+  if(Study.mode === "write") renderWrite();
+  updateStudyBar();
+}
+
+function setMode(mode){
+  Study.mode = mode;
+  document.querySelectorAll("#modeTabs .chip").forEach(c =>
+    c.classList.toggle("active", c.dataset.mode === mode));
+  renderStudy();
+}
+
+function updateStudyBar(){
+  const total = Study.words.length || 1;
+  const pct = Math.min(100, Math.round(Study.idx / total * 100));
+  document.getElementById("studyBarFill").style.width = pct + "%";
+  document.getElementById("studyCount").textContent = Study.idx + " / " + Study.words.length;
+}
+
+function currentWord(){ return Study.words[Study.idx]; }
+function curKey(){
+  const w = currentWord();
+  return w ? (w.__bookId || Study.bookId) + "|" + w.korean : "";
+}
+
+/* ---------- 学习计数与统计 ---------- */
+function recordLearned(){
+  const w = currentWord(); if(!w) return;
+  const key = curKey();
+  if(!learned.includes(key)){ learned.push(key); Store.write(KEY.learned, learned); }
+  if(Study.sessionSeen.has(key)) return; // 同一词本次会话只计一次
+  Study.sessionSeen.add(key);
+  const today = todayStr();
+  if(stats.todayDate !== today){ stats.todayDate = today; stats.todayCount = 0; }
+  stats.todayCount++;
+  stats.total++;
+  if(stats.lastStudyDate !== today){
+    stats.streak = (stats.lastStudyDate === dateOffsetStr(-1)) ? stats.streak + 1 : 1;
+    stats.lastStudyDate = today;
+  }
+  Store.write(KEY.stats, stats);
+}
+
+function goTo(step){
+  const n = Study.words.length; if(!n) return;
+  Study.idx = Math.max(0, Math.min(n - 1, step));
+  renderStudy();
+}
+
+/* ---------- 模式A：翻转卡片 ---------- */
+function renderCard(){
+  const w = currentWord(); if(!w) return;
+  document.getElementById("flipCard").classList.remove("flipped");
+  document.getElementById("cardKorean").textContent = w.korean;
+  document.getElementById("cardChinese").textContent = w.chinese;
+  document.getElementById("cardType").textContent = w.type;
+  document.getElementById("cardSentence").textContent = w.sentence;
+  document.getElementById("cardPos").textContent = (Study.idx + 1) + "/" + Study.words.length;
+  updateFavBtn();
+}
+function updateFavBtn(){
+  const btn = document.getElementById("cardFavBtn");
+  const on = favorites.includes(curKey());
+  btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+  btn.classList.toggle("on", on);
+}
+function speakWord(){ const w = currentWord(); if(w) speak(w.korean); }
+function speakSentence(){ const w = currentWord(); if(w) speak(w.sentence); }
+
+function markWord(level){
+  recordLearned();
+  if(level === "yes"){ starBurst(); }
+  if(Study.idx >= Study.words.length - 1){ finishGroup(); return; }
+  Study.idx++;
+  renderStudy();
+}
+function prevCard(){ if(Study.idx > 0){ Study.idx--; renderStudy(); } }
+function nextCard(){
+  if(Study.idx < Study.words.length - 1){ Study.idx++; renderStudy(); }
+}
+
+/* 卡片翻面 + 触屏滑动切换 */
+(function(){
+  const scene = document.getElementById("flipScene");
+  const card = document.getElementById("flipCard");
+  let startX = 0, startY = 0, moved = false;
+  card.addEventListener("click", function(){
+    if(!moved) card.classList.toggle("flipped");
+  });
+  scene.addEventListener("touchstart", function(e){
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; moved = false;
+  }, {passive:true});
+  scene.addEventListener("touchend", function(e){
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      moved = true;
+      if(dx < 0){ nextCard(); } else { prevCard(); }
+      setTimeout(() => moved = false, 50);
+    }
+  }, {passive:true});
+})();
+
+/* ---------- 模式B：听音选择题 ---------- */
+function allWordsPool(excludeKey){
+  const pool = [];
+  WORD_BOOKS.forEach(b => b.words.forEach(w => {
+    if(wordKey(b.id, w.korean) !== excludeKey) pool.push(w);
+  }));
+  return pool;
+}
+function setupQuizQuestion(autoplay){
+  const w = currentWord(); if(!w) return;
+  Study.quiz.answered = false;
+  document.getElementById("quizNextBtn").style.display = "none";
+  // 组干扰项：优先本词书，不足用全库补齐
+  let distract = Study.words.filter(x => x.korean !== w.korean).slice();
+  if(distract.length < 3){
+    distract = distract.concat(allWordsPool(wordKey(Study.bookId, w.korean)));
+  }
+  shuffle(distract);
+  const opts = shuffle([w].concat(distract.slice(0,3)));
+  Study.quiz.options = opts;
+  const box = document.getElementById("quizOpts");
+  box.innerHTML = opts.map((o,i) =>
+    '<button class="quiz-opt" onclick="chooseOption(' + i + ')">' + o.chinese + '</button>'
+  ).join("");
+  updateStudyBar();
+  if(autoplay) setTimeout(() => speak(w.korean), 350);
+}
+function playQuizAudio(){ const w = currentWord(); if(w) speak(w.korean); }
+function chooseOption(i){
+  if(Study.quiz.answered) return;
+  Study.quiz.answered = true;
+  const w = currentWord();
+  const btns = document.querySelectorAll("#quizOpts .quiz-opt");
+  btns.forEach(b => b.disabled = true);
+  Study.quiz.total++;
+  if(Study.quiz.options[i].korean === w.korean){
+    btns[i].classList.add("right");
+    Study.quiz.right++;
+    starBurst();
+    toast("回答正确！⭐");
+  }else{
+    btns[i].classList.add("wrong");
+    btns.forEach((b,j) => {
+      if(Study.quiz.options[j].korean === w.korean) b.classList.add("right");
+    });
+    toast("正确答案是「" + w.chinese + "」");
+  }
+  recordLearned();
+  document.getElementById("quizNextBtn").style.display = "inline-flex";
+  updateStudyBar();
+}
+function nextQuiz(){
+  if(Study.idx >= Study.words.length - 1){ finishGroup(); return; }
+  Study.idx++;
+  setupQuizQuestion(true);
+}
+
+/* ---------- 模式C：中韩默写 ---------- */
+function setWriteDir(dir){
+  Study.writeDir = dir;
+  document.getElementById("dirKr2Cn").classList.toggle("active", dir === "kr2cn");
+  document.getElementById("dirCn2Kr").classList.toggle("active", dir === "cn2kr");
+  renderWrite();
+}
+function renderWrite(){
+  const w = currentWord(); if(!w) return;
+  document.getElementById("writePrompt").textContent =
+    Study.writeDir === "kr2cn" ? w.korean : w.chinese;
+  document.getElementById("writeInput").value = "";
+  document.getElementById("writeInput").disabled = false;
+  document.getElementById("writeResult").style.display = "none";
+  document.getElementById("writeResult").className = "write-result";
+  document.getElementById("writeNextBtn").style.display = "none";
+  updateStudyBar();
+}
+function speakWritePrompt(){
+  const w = currentWord(); if(!w) return;
+  // 只有「看韩文写中文」方向才朗读韩文，避免「看中文写韩文」时泄露答案
+  if(Study.writeDir === "kr2cn") speak(w.korean);
+  else toast("这个方向不提供朗读，先试着回想韩文吧～");
+}
+function checkWrite(){
+  const w = currentWord(); if(!w) return;
+  const input = document.getElementById("writeInput");
+  const userAns = normalize(input.value);
+  if(!userAns){ toast("先写下你的答案哦～"); return; }
+  const correct = Study.writeDir === "kr2cn" ? w.chinese : w.korean;
+  const res = document.getElementById("writeResult");
+  res.style.display = "block";
+  input.disabled = true;
+  if(userAns === normalize(correct)){
+    res.classList.add("ok");
+    res.innerHTML = "✅ 回答正确！<br>" + w.korean + " — " + w.chinese +
+      '<br><span style="font-size:12.5px;color:var(--sub)">' + w.sentence + "</span>";
+    starBurst();
+  }else{
+    res.classList.add("no");
+    res.innerHTML = "正确答案：<b>" + correct + "</b><br>" + w.korean + " — " + w.chinese +
+      '<br><span style="font-size:12.5px;color:var(--sub)">' + w.sentence + "</span>";
+  }
+  recordLearned();
+  document.getElementById("writeNextBtn").style.display = "inline-flex";
+  updateStudyBar();
+}
+function revealWrite(){
+  const w = currentWord(); if(!w) return;
+  const correct = Study.writeDir === "kr2cn" ? w.chinese : w.korean;
+  const res = document.getElementById("writeResult");
+  res.style.display = "block";
+  res.classList.add("no");
+  res.innerHTML = "答案：<b>" + correct + "</b><br>" + w.korean + " — " + w.chinese +
+    '<br><span style="font-size:12.5px;color:var(--sub)">' + w.sentence + "</span>";
+  document.getElementById("writeInput").disabled = true;
+  recordLearned();
+  document.getElementById("writeNextBtn").style.display = "inline-flex";
+  updateStudyBar();
+}
+function nextWrite(){
+  if(Study.idx >= Study.words.length - 1){ finishGroup(); return; }
+  Study.idx++;
+  renderWrite();
+}
+
+/* ---------- 完成一组：轻量成就弹窗 ---------- */
+function finishGroup(){
+  document.getElementById("studyBarFill").style.width = "100%";
+  starBurst();
+  const n = Study.sessionSeen.size;
+  let extra = "";
+  if(Study.mode === "quiz" && Study.quiz.total > 0){
+    extra = "听音选择正确率：" + Math.round(Study.quiz.right / Study.quiz.total * 100) + "%";
+  }
+  showModal(
+    '<div class="m-icon">🎉</div>' +
+    '<h3>太棒了，完成一组学习！</h3>' +
+    '<p>本组共复习 <b>' + n + '</b> 个单词' + (extra ? "<br>" + extra : "") +
+    '<br>坚持打卡，词汇量 UP UP！화이팅!</p>' +
+    '<div class="modal-btns">' +
+      '<button class="btn btn-primary" onclick="restartGroup()">再来一组</button>' +
+      '<button class="btn btn-ghost" onclick="hideModal();showView(\'books\')">返回词书库</button>' +
+    '</div>'
+  );
+}
+function restartGroup(){
+  Study.idx = 0;
+  Study.sessionSeen = new Set();
+  Study.quiz.right = 0; Study.quiz.total = 0;
+  hideModal();
+  renderStudy();
+}
+
+/* ==========================================================
+   生词本（收藏）
+   ========================================================== */
+function resolveWord(key){
+  const sep = key.indexOf("|");
+  const bookId = key.slice(0, sep), korean = key.slice(sep + 1);
+  const book = WORD_BOOKS.find(b => b.id === bookId);
+  if(!book) return null;
+  const w = book.words.find(x => x.korean === korean);
+  if(!w) return null;
+  return Object.assign({}, w, {__bookId: bookId, __bookName: book.name});
+}
+function toggleFavCurrent(){
+  const key = curKey(); if(!key) return;
+  const i = favorites.indexOf(key);
+  if(i >= 0){ favorites.splice(i,1); toast("已移出生词本"); }
+  else{ favorites.push(key); toast("已收藏到生词本 ⭐"); }
+  Store.write(KEY.fav, favorites);
+  updateFavBtn();
+}
+function removeFav(key){
+  favorites = favorites.filter(k => k !== key);
+  Store.write(KEY.fav, favorites);
+  renderWordbook();
+  toast("已从生词本移除");
+}
+function renderWordbook(){
+  const list = document.getElementById("favList");
+  const empty = document.getElementById("favEmpty");
+  const items = favorites.map(resolveWord).filter(Boolean);
+  document.getElementById("wordbookCount").textContent = "共 " + items.length + " 个生词";
+  document.getElementById("reviewBtn").style.display = items.length ? "inline-flex" : "none";
+  if(!items.length){ list.innerHTML = ""; empty.style.display = "block"; return; }
+  empty.style.display = "none";
+  list.innerHTML = items.map(w => {
+    const key = wordKey(w.__bookId, w.korean);
+    return '<div class="fav-row">' +
+      '<span class="fav-korean" onclick="speak(\'' + w.korean.replace(/'/g,"\\'") + '\')" title="点击朗读">' + w.korean + '</span>' +
+      '<span class="fav-chinese">' + w.chinese + '（' + w.type + '）</span>' +
+      '<span class="fav-book">' + w.__bookName + '</span>' +
+      '<button class="icon-btn" style="width:34px;height:34px;font-size:14px" onclick="speak(\'' + w.korean.replace(/'/g,"\\'") + '\')">🔊</button>' +
+      '<button class="fav-del" onclick="removeFav(\'' + key + '\')" title="移除">✕</button>' +
+    '</div>';
+  }).join("");
+}
+function reviewFavorites(){
+  if(!favorites.length){ toast("生词本是空的～"); return; }
+  startStudy("__fav__");
+}
+
+/* ==========================================================
+   个人中心
+   ========================================================== */
+function renderProfile(){
+  const today = todayStr();
+  const todayCnt = (stats.todayDate === today) ? stats.todayCount : 0;
+  document.getElementById("statToday").textContent = todayCnt;
+  document.getElementById("statTotal").textContent = stats.total;
+  document.getElementById("statStreak").textContent = stats.streak;
+  document.getElementById("profileProgress").innerHTML = WORD_BOOKS.map(b => {
+    const cnt = b.words.filter(w => learned.includes(wordKey(b.id, w.korean))).length;
+    const pct = Math.round(cnt / b.words.length * 100);
+    return '<div class="progress-row">' +
+      '<div class="pr-top"><span>' + b.icon + ' ' + b.name + '</span><span>' + cnt + '/' + b.words.length + '</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '</div>';
+  }).join("");
+}
+function confirmClear(){
+  showModal(
+    '<div class="m-icon">🗑️</div>' +
+    '<h3>清除本地学习记录？</h3>' +
+    '<p>将删除所有学习进度、生词收藏和统计数据，此操作无法恢复。</p>' +
+    '<div class="modal-btns">' +
+      '<button class="danger-btn" onclick="clearAll()">确认清除</button>' +
+      '<button class="btn btn-ghost" onclick="hideModal()">取消</button>' +
+    '</div>'
+  );
+}
+function clearAll(){
+  [KEY.fav, KEY.learned, KEY.stats].forEach(k => Store.remove(k));
+  favorites = []; learned = [];
+  stats = { total:0, todayDate:"", todayCount:0, streak:0, lastStudyDate:"" };
+  Study.bookId = null; Study.bookName = ""; Study.words = []; Study.idx = 0;
+  Study.sessionSeen = new Set();
+  hideModal();
+  toast("已清除全部学习记录");
+  renderProfile();
+}
+
+/* ==========================================================
+   主题切换（亮色默认，暗色预留）
+   ========================================================== */
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  Store.write(KEY.theme, theme);
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(cur === "dark" ? "light" : "dark");
+}
+
+/* ==========================================================
+   轻提示 / 弹窗 / 星星动画
+   ========================================================== */
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function showModal(html){
+  document.getElementById("modalCard").innerHTML = html;
+  document.getElementById("modalMask").classList.add("show");
+}
+function hideModal(){
+  document.getElementById("modalMask").classList.remove("show");
+}
+function starBurst(){
+  const layer = document.getElementById("starLayer");
+  for(let i = 0; i < 10; i++){
+    const s = document.createElement("span");
+    s.className = "star-fly";
+    s.textContent = "★";
+    s.style.left = (38 + Math.random() * 24) + "%";
+    s.style.top = (32 + Math.random() * 16) + "%";
+    s.style.setProperty("--dx", (Math.random() * 180 - 90) + "px");
+    s.style.setProperty("--dy", (-60 - Math.random() * 130) + "px");
+    s.style.animationDelay = (i * 45) + "ms";
+    layer.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+}
+
+/* ==========================================================
+   初始化
+   ========================================================== */
+(function init(){
+  applyTheme(Store.read(KEY.theme, "light"));
+  renderBooks();
+})();
+</script>
+</body>
+</html>
